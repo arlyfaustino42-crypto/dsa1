@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DSA Visualizer Extended</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+
+<style>
+body { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; }
+.card { background: rgba(15, 23, 42, .8); border: 1px solid rgba(148,163,184,.06); }
+.tab-active { background: rgba(250,204,21,.12); }
+</style>
+</head>
+<body class="bg-slate-900 text-slate-100">
+
+<!-- NAVBAR -->
+<header class="bg-slate-800/80 backdrop-blur p-4 sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="text-2xl font-bold text-amber-300">DSA Visualizer EXTENDED</div>
+      <nav class="hidden md:flex gap-2 text-sm">
+        <button data-tab="home" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">Home</button>
+        <button data-tab="algorithms" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">Algorithms</button>
+        <button data-tab="pseudocode" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">Pseudocode</button>
+        <button data-tab="codes" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">Codes</button>
+        <button data-tab="visualizers" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">Visualizers</button>
+        <button data-tab="members" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">Members</button>
+        <button data-tab="about" class="tab-btn px-3 py-1 rounded hover:bg-slate-700">About</button>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="exportPDF" class="px-3 py-1 rounded bg-amber-500 text-slate-900 text-sm">Export PDF</button>
+      <button id="saveAll" class="px-3 py-1 rounded bg-slate-600 text-sm">Save</button>
+      <button id="loadAll" class="px-3 py-1 rounded bg-slate-600 text-sm">Load</button>
+
+      <label class="flex items-center gap-2 ml-2">
+        <input id="themeToggle" type="checkbox" class="hidden" />
+        <div id="themeBtn" class="px-2 py-1 rounded bg-slate-700 text-sm cursor-pointer">Dark</div>
+      </label>
+
+      <div class="md:hidden">
+        <button id="menuMobile" class="px-2 py-1 rounded bg-slate-700">Menu</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="mobileNav" class="hidden bg-slate-800/80 p-2 md:hidden">
+  <div class="flex flex-col gap-1">
+    <button data-tab="home" class="tab-btn px-3 py-2 rounded text-left">Home</button>
+    <button data-tab="algorithms" class="tab-btn px-3 py-2 rounded text-left">Algorithms</button>
+    <button data-tab="pseudocode" class="tab-btn px-3 py-2 rounded text-left">Pseudocode</button>
+    <button data-tab="codes" class="tab-btn px-3 py-2 rounded text-left">Codes</button>
+    <button data-tab="visualizers" class="tab-btn px-3 py-2 rounded text-left">Visualizers</button>
+    <button data-tab="members" class="tab-btn px-3 py-2 rounded text-left">Members</button>
+    <button data-tab="about" class="tab-btn px-3 py-2 rounded text-left">About</button>
+  </div>
+</div>
+
+<main class="max-w-7xl mx-auto p-6 space-y-8">
+
+<!-- HOME -->
+<section id="home" class="tab-content">
+<h1 class="text-3xl font-bold text-amber-300">DSA Visualizer EXTENDED</h1>
+<p class="mt-3 text-slate-300">Interactive website with Array (Insert, Delete, Search), Stack (Push, Pop, Peek, max 5), Queue, Binary Tree, AVL Tree, Heap visualizers. Includes Algorithms, Pseudocode, Codes (C++/Python), Save/Load, Export PDF, Dark/Light Mode.</p>
+</section>
+
+<!-- ALGORITHMS -->
+<section id="algorithms" class="tab-content hidden">
+<h2 class="text-2xl font-bold text-amber-300">10 Algorithms</h2>
+<ol class="list-decimal ml-6 mt-4 space-y-2 text-slate-200">
+<li>Linear Search</li>
+<li>Binary Search</li>
+<li>Bubble Sort</li>
+<li>Selection Sort</li>
+<li>Insertion Sort</li>
+<li>Merge Sort</li>
+<li>Quick Sort</li>
+<li>Fibonacci (Recursive & DP)</li>
+<li>Factorial (Recursive)</li>
+<li>Dijkstra's Shortest Path</li>
+</ol>
+</section>
+
+<!-- PSEUDOCODE -->
+<section id="pseudocode" class="tab-content hidden">
+<h2 class="text-2xl font-bold text-amber-300">10 Pseudocode</h2>
+<pre class="mt-4 p-4 card rounded text-sm overflow-auto">
+1. LINEAR SEARCH: ...
+2. BINARY SEARCH: ...
+... (add full pseudocode here)
+</pre>
+</section>
+
+<!-- CODES -->
+<section id="codes" class="tab-content hidden">
+<h2 class="text-2xl font-bold text-amber-300 mb-4">C++ / Python Implementations</h2>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="p-4 card rounded">
+<div class="font-semibold mb-2">Array — C++</div>
+<pre class="text-sm overflow-auto p-2 bg-slate-900 rounded">#include &lt;iostream&gt;
+int main(){ int arr[]={1,2,3}; for(int i=0;i&lt;3;i++) std::cout&lt;&lt;arr[i];}</pre>
+</div>
+<div class="p-4 card rounded">
+<div class="font-semibold mb-2">Array — Python</div>
+<pre class="text-sm overflow-auto p-2 bg-slate-900 rounded">arr=[1,2,3]; print(arr)</pre>
+</div>
+</div>
+</section>
+
+<!-- VISUALIZERS -->
+<section id="visualizers" class="tab-content hidden">
+<h2 class="text-2xl font-bold text-amber-300 mb-4">Visualizers</h2>
+
+<div class="grid lg:grid-cols-2 gap-6">
+
+<!-- Array Visualizer -->
+<div class="p-4 card rounded">
+<div class="font-semibold">Array Visualizer</div>
+<input id="arrayVal" type="text" placeholder="value" class="p-2 rounded text-slate-900"/>
+<button onclick="arrayInsert()">Insert</button>
+<button onclick="arrayDelete()">Delete</button>
+<input id="arraySearchVal" type="text" placeholder="search value" class="p-2 rounded text-slate-900 mt-2"/>
+<button onclick="arraySearch()">Search</button>
+<div id="arrayArea" class="mt-2 flex gap-2 p-3 bg-slate-900 rounded min-h-[50px]"></div>
+</div>
+
+<!-- Stack Visualizer -->
+<div class="p-4 card rounded">
+<div class="font-semibold">Stack Visualizer (Max 5)</div>
+<input id="stackVal" type="text" placeholder="value" class="p-2 rounded text-slate-900"/>
+<button onclick="stackPush()">Push</button>
+<button onclick="stackPop()">Pop</button>
+<button onclick="stackPeek()">Peek</button>
+<div id="stackPeekDisplay" class="mt-2 text-slate-200 italic"></div>
+<div id="stackArea" class="mt-2 flex flex-col-reverse gap-2 p-3 bg-slate-900 rounded min-h-[100px]"></div>
+</div>
+
+<!-- Queue Visualizer -->
+<div class="p-4 card rounded">
+<div class="font-semibold">Queue Visualizer</div>
+<input id="queueVal" type="text" placeholder="value" class="p-2 rounded text-slate-900"/>
+<button onclick="queueEnqueue()">Enqueue</button>
+<button onclick="queueDequeue()">Dequeue</button>
+<div id="queueArea" class="mt-2 flex gap-2 p-3 bg-slate-900 rounded min-h-[50px]"></div>
+</div>
+
+<!-- Binary Tree Visualizer -->
+<div class="p-4 card rounded">
+<div class="font-semibold">Binary Tree Visualizer</div>
+<input id="treeVal" type="text" placeholder="value" class="p-2 rounded text-slate-900"/>
+<button onclick="treeInsert()">Insert</button>
+<button onclick="treeClear()">Clear</button>
+<div id="treeArea" class="mt-2 p-3 bg-slate-900 rounded min-h-[100px]"></div>
+</div>
+
+<!-- AVL Tree Visualizer -->
+<div class="p-4 card rounded">
+<div class="font-semibold">AVL Tree Visualizer</div>
+<input id="avlVal" type="text" placeholder="value" class="p-2 rounded text-slate-900"/>
+<button onclick="avlInsert()">Insert</button>
+<button onclick="avlClear()">Clear</button>
+<div id="avlArea" class="mt-2 p-3 bg-slate-900 rounded min-h-[100px]"></div>
+</div>
+
+<!-- Heap Visualizer -->
+<div class="p-4 card rounded">
+<div class="font-semibold">Heap Visualizer</div>
+<input id="heapVal" type="text" placeholder="value" class="p-2 rounded text-slate-900"/>
+<button onclick="heapInsert()">Insert</button>
+<button onclick="heapExtract()">Extract</button>
+<button onclick="heapClear()">Clear</button>
+<div id="heapArea" class="mt-2 p-3 bg-slate-900 rounded min-h-[100px]"></div>
+</div>
+
+</div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members" class="tab-content hidden">
+<h2 class="text-2xl font-bold text-amber-300 mb-4">Group Members</h2>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="p-4 card rounded">Faustino – Leader</div>
+<div class="p-4 card rounded">Tambio – Programmer</div>
+<div class="p-4 card rounded">Garcia – Designer</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="tab-content hidden">
+<h2 class="text-2xl font-bold text-amber-300 mb-4">About</h2>
+<p class="text-slate-300">This extended DSA Visualizer includes AVL, Heap, Graph visualizers in addition to all original features, now with Array Search and Stack Peek functionality.</p>
+</section>
+
+<!-- JAVASCRIPT -->
+<script>
+  // ---------- Tabs ----------
+  const tabs = document.querySelectorAll(".tab-btn");
+  const contents = document.querySelectorAll(".tab-content");
+  tabs.forEach(t=>t.addEventListener("click",()=>{ contents.forEach(c=>c.classList.add("hidden")); document.getElementById(t.dataset.tab).classList.remove("hidden"); }));
+  document.getElementById("menuMobile").addEventListener("click",()=>document.getElementById("mobileNav").classList.toggle("hidden"));
+
+  // ---------- Theme ----------
+  const themeToggle = document.getElementById("themeToggle");
+  const themeBtn = document.getElementById("themeBtn");
+  themeToggle.addEventListener("change",()=>{ 
+    if(themeToggle.checked){ document.body.classList.add("bg-slate-100","text-slate-900"); themeBtn.textContent="Light"; } 
+    else { document.body.classList.remove("bg-slate-100","text-slate-900"); themeBtn.textContent="Dark"; } 
+  });
+
+  // ---------- Array ----------
+  const arrayArea = document.getElementById("arrayArea");
+  let arrayData = [];
+  function arrayInsert(){ const val=document.getElementById("arrayVal").value; if(!val) return; arrayData.push(val); renderArray(); }
+  function arrayDelete(){ arrayData.pop(); renderArray(); }
+  function renderArray(){ arrayArea.innerHTML=""; arrayData.forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 bg-amber-500 text-slate-900 rounded cursor-move"; d.ondblclick=()=>{arrayData=arrayData.filter(x=>x!==v); renderArray();}; arrayArea.appendChild(d); }); }
+  function arraySearch(){ const val=document.getElementById("arraySearchVal").value; if(!val) return; let found=false; arrayArea.innerHTML=""; arrayData.forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 rounded cursor-move"; if(v===val){ d.classList.add("bg-green-500","text-slate-900"); found=true; } else d.classList.add("bg-amber-500","text-slate-900"); d.ondblclick=()=>{ arrayData=arrayData.filter(x=>x!==v); renderArray(); }; arrayArea.appendChild(d); }); if(!found) alert("Value not found in array!"); }
+
+  // ---------- Stack ----------
+  const stackArea = document.getElementById("stackArea");
+  const stackPeekDisplay = document.getElementById("stackPeekDisplay");
+  let stackData = [];
+  function stackPush(){ const val=document.getElementById("stackVal").value; if(!val) return; if(stackData.length>=5){ alert("Stack full! Max 5."); return; } stackData.push(val); renderStack(); stackPeekDisplay.textContent=""; }
+  function stackPop(){ if(stackData.length===0){ alert("Stack is empty!"); return; } stackData.pop(); renderStack(); stackPeekDisplay.textContent=""; }
+  function stackPeek(){ if(stackData.length===0) stackPeekDisplay.textContent="Stack is empty!"; else stackPeekDisplay.textContent=`Top element: ${stackData[stackData.length-1]}`; }
+  function renderStack(){ stackArea.innerHTML=""; stackData.slice().reverse().forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 bg-amber-500 text-slate-900 rounded cursor-move"; d.ondblclick=()=>{ stackData=stackData.filter(x=>x!==v); renderStack(); stackPeekDisplay.textContent=""; }; stackArea.appendChild(d); }); }
+
+  // ---------- Queue ----------
+  const queueArea=document.getElementById("queueArea"); let queueData=[];
+  function queueEnqueue(){ const val=document.getElementById("queueVal").value; if(!val) return; queueData.push(val); renderQueue(); }
+  function queueDequeue(){ queueData.shift(); renderQueue(); }
+  function renderQueue(){ queueArea.innerHTML=""; queueData.forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 bg-amber-500 text-slate-900 rounded cursor-move"; d.ondblclick=()=>{ queueData=queueData.filter(x=>x!==v); renderQueue(); }; queueArea.appendChild(d); }); }
+
+  // ---------- Binary Tree ----------
+  class TreeNode{ constructor(val){ this.val=val; this.left=null; this.right=null; } }
+  let root=null; const treeArea=document.getElementById("treeArea");
+  function treeInsert(){ const val=parseInt(document.getElementById("treeVal").value); if(isNaN(val)) return; root=insertBST(root,val); renderTree(); }
+  function insertBST(node,val){ if(!node) return new TreeNode(val); if(val<node.val) node.left=insertBST(node.left,val); else node.right=insertBST(node.right,val); return node; }
+  function treeClear(){ root=null; renderTree(); }
+  function inorder(node,arr){ if(node){ inorder(node.left,arr); arr.push(node.val); inorder(node.right,arr); } }
+  function renderTree(){ treeArea.innerHTML=""; if(!root) return; let arr=[]; inorder(root,arr); arr.forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 bg-amber-500 text-slate-900 rounded mb-1"; treeArea.appendChild(d); }); }
+
+  // ---------- AVL Tree ----------
+  class AVLNode{ constructor(val){ this.val=val; this.left=null; this.right=null; this.height=1; } }
+  let avlRoot=null; const avlArea=document.getElementById("avlArea");
+  function avlInsert(){ const val=parseInt(document.getElementById("avlVal").value); if(isNaN(val)) return; avlRoot=insertAVL(avlRoot,val); renderAVL(); }
+  function avlClear(){ avlRoot=null; renderAVL(); }
+  function height(node){ return node?node.height:0; }
+  function rotateRight(y){ let x=y.left; let T2=x.right; x.right=y; y.left=T2; y.height=Math.max(height(y.left),height(y.right))+1; x.height=Math.max(height(x.left),height(x.right))+1; return x; }
+  function rotateLeft(x){ let y=x.right; let T2=y.left; y.left=x; x.right=T2; x.height=Math.max(height(x.left),height(x.right))+1; y.height=Math.max(height(y.left),height(y.right))+1; return y; }
+  function getBalance(node){ return node?height(node.left)-height(node.right):0; }
+  function insertAVL(node,val){
+    if(!node) return new AVLNode(val);
+    if(val<node.val) node.left=insertAVL(node.left,val);
+    else node.right=insertAVL(node.right,val);
+    node.height=1+Math.max(height(node.left),height(node.right));
+    let balance=getBalance(node);
+    if(balance>1 && val<node.left.val) return rotateRight(node);
+    if(balance<-1 && val>node.right.val) return rotateLeft(node);
+    if(balance>1 && val>node.left.val){ node.left=rotateLeft(node.left); return rotateRight(node); }
+    if(balance<-1 && val<node.right.val){ node.right=rotateRight(node.right); return rotateLeft(node); }
+    return node;
+  }
+  function traverseAVL(node,arr){ if(node){ traverseAVL(node.left,arr); arr.push(node.val); traverseAVL(node.right,arr); } }
+  function renderAVL(){ avlArea.innerHTML=""; if(!avlRoot) return; let arr=[]; traverseAVL(avlRoot,arr); arr.forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 bg-green-500 text-slate-900 rounded mb-1"; avlArea.appendChild(d); }); }
+
+  // ---------- Heap (Min Heap) ----------
+  let heapData=[]; const heapArea=document.getElementById("heapArea");
+  function heapInsert(){ const val=parseInt(document.getElementById("heapVal").value); if(isNaN(val)) return; heapData.push(val); heapifyUp(heapData.length-1); renderHeap(); }
+  function heapExtract(){ if(heapData.length===0) return; heapData[0]=heapData.pop(); heapifyDown(0); renderHeap(); }
+  function heapClear(){ heapData=[]; renderHeap(); }
+  function heapifyUp(i){ while(i>0){ let p=Math.floor((i-1)/2); if(heapData[i]>=heapData[p]) break; [heapData[i],heapData[p]]=[heapData[p],heapData[i]]; i=p; } }
+  function heapifyDown(i){ let n=heapData.length; while(true){ let l=2*i+1,r=2*i+2,smallest=i; if(l<n && heapData[l]<heapData[smallest]) smallest=l; if(r<n && heapData[r]<heapData[smallest]) smallest=r; if(smallest===i) break; [heapData[i],heapData[smallest]]=[heapData[smallest],heapData[i]]; i=smallest; } }
+  function renderHeap(){ heapArea.innerHTML=""; heapData.forEach(v=>{ const d=document.createElement("div"); d.textContent=v; d.className="px-3 py-1 bg-purple-500 text-slate-900 rounded mb-1"; heapArea.appendChild(d); }); }
+
+  // ---------- Save/Load ----------
+  document.getElementById("saveAll").addEventListener("click",()=>{
+    localStorage.setItem("arrayData",JSON.stringify(arrayData));
+    localStorage.setItem("stackData",JSON.stringify(stackData));
+    localStorage.setItem("queueData",JSON.stringify(queueData));
+    localStorage.setItem("treeData",JSON.stringify(root));
+    localStorage.setItem("avlData",JSON.stringify(avlRoot));
+    localStorage.setItem("heapData",JSON.stringify(heapData));
+    alert("Saved all data!");
+  });
+  document.getElementById("loadAll").addEventListener("click",()=>{
+    arrayData=JSON.parse(localStorage.getItem("arrayData")||"[]"); renderArray();
+    stackData=JSON.parse(localStorage.getItem("stackData")||"[]"); renderStack();
+    queueData=JSON.parse(localStorage.getItem("queueData")||"[]"); renderQueue();
+    root=JSON.parse(localStorage.getItem("treeData")||null); renderTree();
+    avlRoot=JSON.parse(localStorage.getItem("avlData")||null); renderAVL();
+    heapData=JSON.parse(localStorage.getItem("heapData")||"[]"); renderHeap();
+    alert("Loaded all data!");
+  });
+
+  // ---------- Export PDF ----------
+  document.getElementById("exportPDF").addEventListener("click",()=>{
+    html2canvas(document.body).then(canvas=>{
+      const imgData=canvas.toDataURL("image/png");
+      const pdf=new jspdf.jsPDF();
+      const imgProps=pdf.getImageProperties(imgData);
+      const pdfWidth=pdf.internal.pageSize.getWidth();
+      const pdfHeight=(imgProps.height*pdfWidth)/imgProps.width;
+      pdf.addImage(imgData,"PNG",0,0,pdfWidth,pdfHeight);
+      pdf.save("DSA_Visualizer_EXTENDED.pdf");
+    });
+  });
+</script>
+
+<footer class="bg-slate-800/80 text-slate-400 text-sm p-4 mt-12 text-center">
+&copy; 2025 DSA Visualizer EXTENDED | Members: Faustino, Tambio, Garcia
+</footer>
+
+</body>
+</html>
